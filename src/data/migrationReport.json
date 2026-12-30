@@ -1,0 +1,97 @@
+{
+  "totalDiscovered": 21,
+  "migrated": 21,
+  "imagesDownloaded": 19,
+  "imagesMissing": [
+    {
+      "id": 15,
+      "title": "Why Homeopathy is the Best Choice for Skin Disorders",
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/why-homeopathy-is-the-best-choice-for-skin-disorders__8308163729020262185"
+    },
+    {
+      "id": 16,
+      "title": "5 Foods for Healthy Skin",
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/5-foods-for-healthy-skin__6799971842447959147"
+    }
+  ],
+  "imagesFailed": [],
+  "shortOrTitleOnly": [
+    {
+      "id": 1,
+      "title": "Non Healing Suppurative Hidradenitis",
+      "textLength": 101,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/non-healing-suppurative-hidradenitis__7104580220044737517"
+    },
+    {
+      "id": 2,
+      "title": "Complete & lasting cure from SKIN DISEASES WITH HOMEOPATHY",
+      "textLength": 37,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/complete-lasting-cure-from-skin-diseases-with-homeopathy-skin-health-consultatio__6712749999552121059"
+    },
+    {
+      "id": 3,
+      "title": "Expert Homeopathic Treatment For All Kind Of Allergy Naturally & Holistically.",
+      "textLength": 78,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/expert-homeopathic-treatment-for-all-kind-of-allergy-naturally-holistically__8228355878231794450"
+    },
+    {
+      "id": 5,
+      "title": "Dr. Iqbal R. Ansari German Homeopathy Clinic",
+      "textLength": 44,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/dr-iqbal-r-ansari-german-homeopathy-clinic__3511081420576100612"
+    },
+    {
+      "id": 6,
+      "title": "Is you child suffering from frequent cough and cold",
+      "textLength": 51,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/is-you-child-suffering-from-frequent-cough-and-cold__2388303091985392497"
+    },
+    {
+      "id": 7,
+      "title": "Do You Have Hypothyroidism or Hyperthyroidism",
+      "textLength": 45,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/do-you-have-hypothyroidism-or-hyperthyroidism__3266949219452622951"
+    },
+    {
+      "id": 10,
+      "title": "PCOS treatment in Mira road",
+      "textLength": 27,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/pcos-treatment-in-mira-road__302327353712705634"
+    },
+    {
+      "id": 11,
+      "title": "Asthma is Curable with Homeopathy",
+      "textLength": 96,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/asthma-is-curable-with-homeopathy__2566569163004667139"
+    },
+    {
+      "id": 12,
+      "title": "Melasma Case Result",
+      "textLength": 85,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/melasma-case-result__893232366107326201"
+    },
+    {
+      "id": 17,
+      "title": "Happy 75th Independence Day",
+      "textLength": 27,
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/happy-75th-independence-day__650327275913601524"
+    }
+  ],
+  "flaggedForClinicalReview": [
+    {
+      "id": 2,
+      "title": "Complete & lasting cure from SKIN DISEASES WITH HOMEOPATHY",
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/complete-lasting-cure-from-skin-diseases-with-homeopathy-skin-health-consultatio__6712749999552121059"
+    },
+    {
+      "id": 4,
+      "title": "Are you fed up with Allergy treatment try homeopathy medicine and get cure holistically and build…",
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/are-you-fed-up-with-allergy-treatment-try-homeopathy-medicine-and-get-cure-holis__6952509580768192116"
+    },
+    {
+      "id": 11,
+      "title": "Asthma is Curable with Homeopathy",
+      "originalUrl": "https://dr-iqbal-r.grexa.site/posts/asthma-is-curable-with-homeopathy__2566569163004667139"
+    }
+  ]
+}

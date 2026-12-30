@@ -1,0 +1,101 @@
+.wrap {
+  padding-block: 4px 12px;
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px clamp(16px, 3vw, 40px);
+  background-color: var(--c-forest);
+  background-image:
+    radial-gradient(60% 140% at 0% 50%, rgba(110, 143, 110, 0.35), transparent 60%),
+    radial-gradient(50% 140% at 100% 50%, rgba(31, 107, 59, 0.55), transparent 60%);
+  border-radius: var(--radius);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.banner::before,
+.banner::after {
+  /* faint leaf motif */
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M32 30C24 22 24 10 32 4c8 6 8 18 0 26Z'/%3E%3Cpath d='M31 40C22 42 10 38 5 26c12-3 22 2 26 14Z'/%3E%3Cpath d='M33 40c9 2 21-2 26-14-12-3-22 2-26 14Z'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat center / contain;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.banner::before {
+  left: -30px;
+  top: -30px;
+  transform: rotate(-25deg);
+}
+
+.banner::after {
+  right: -30px;
+  bottom: -40px;
+  transform: rotate(150deg);
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 6px 16px;
+}
+
+.stat + .stat {
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.icon {
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+.value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.label {
+  display: block;
+  max-width: 180px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  opacity: 0.88;
+}
+
+@media (max-width: 900px) {
+  .banner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+  .stat {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    grid-template-columns: 1fr;
+  }
+  .stat + .stat {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 14px;
+  }
+}

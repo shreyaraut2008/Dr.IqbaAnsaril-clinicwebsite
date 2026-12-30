@@ -1,0 +1,105 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--c-bg);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
+}
+
+.exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.logoWrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 61, 36, 0.14);
+  border-top-color: var(--c-forest);
+  animation: loaderSpin 0.9s linear infinite;
+}
+
+.logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  animation: loaderPulse 1.2s ease-in-out infinite;
+}
+
+.label {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--c-forest);
+}
+
+.track {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(15, 61, 36, 0.12);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c-forest);
+  animation: loaderSlide 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderPulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes loaderSlide {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(135%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .logo,
+  .bar {
+    animation: none !important;
+  }
+}

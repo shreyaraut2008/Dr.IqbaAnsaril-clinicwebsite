@@ -1,0 +1,521 @@
+.page {
+  background: var(--c-bg);
+}
+
+/* ---------- Hero / Breadcrumb ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(200px, 22vw, 250px);
+  display: flex;
+  align-items: center;
+  background: var(--c-forest);
+  color: #fff;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--c-forest);
+  background-image: url('/images/treatments-hero.jpg'), url('/images/about-hero.jpg');
+  background-size: cover;
+  background-position: right center;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 46, 26, 0.96) 0%,
+    rgba(15, 61, 36, 0.9) 34%,
+    rgba(15, 61, 36, 0.48) 56%,
+    rgba(15, 61, 36, 0.08) 100%
+  );
+}
+
+.heroInner {
+  padding-block: clamp(26px, 3.6vw, 40px);
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.crumbLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.crumbLink:hover {
+  color: var(--c-gold-text);
+}
+
+.crumbSep {
+  opacity: 0.65;
+}
+
+.crumbCurrent {
+  color: #fff;
+  font-weight: 500;
+}
+
+.heroTitle {
+  margin-top: 10px;
+  font-size: clamp(36px, 4.4vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #fff;
+}
+
+.heroUnderline {
+  display: block;
+  width: 68px;
+  height: 2.5px;
+  margin-top: 12px;
+  background: var(--c-gold-text);
+  border-radius: 2px;
+}
+
+.heroLead {
+  margin-top: 14px;
+  max-width: 470px;
+  font-size: clamp(14.5px, 1.3vw, 16px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- Treatments Grid ---------- */
+.gridSection {
+  padding-block: clamp(28px, 4vw, 40px) clamp(20px, 3vw, 28px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.grid > li {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: #cbd7c4;
+}
+
+.media {
+  aspect-ratio: 16 / 6.8;
+  overflow: hidden;
+  background: var(--c-cream-card);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .media img {
+  transform: scale(1.05);
+}
+
+.cardBody {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 20px 20px;
+  background: linear-gradient(180deg, #faf9f4 0%, #f7f5ee 100%);
+}
+
+/* Circular badge straddling photo bottom edge */
+.iconBadge {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-top: -32px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #efece1;
+  border: 3px solid var(--c-card);
+  color: var(--c-forest);
+  box-shadow: 0 4px 12px -4px rgba(15, 61, 36, 0.2);
+}
+
+.cardTitle {
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.25;
+}
+
+.cardDesc {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--c-slate);
+}
+
+.learnMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  margin-top: 16px;
+  background: transparent;
+  border: 1px solid #8ea393;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-forest);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+    border-color 0.2s var(--ease), gap 0.2s var(--ease);
+}
+
+.learnMore:hover {
+  background: var(--c-forest);
+  border-color: var(--c-forest);
+  color: #fff;
+  gap: 11px;
+}
+
+/* ---------- Trust / Highlights Strip ---------- */
+.trustSection {
+  padding-block: 10px clamp(16px, 2.5vw, 24px);
+}
+
+.trustBar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: 16px;
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 16px;
+}
+
+.trustItem + .trustItem {
+  border-left: 1px solid #cfd6c9;
+}
+
+.trustIcon {
+  flex-shrink: 0;
+  color: var(--c-green);
+}
+
+.trustTitle {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.25;
+}
+
+.trustText {
+  display: block;
+  font-size: 12.5px;
+  color: var(--c-slate);
+  line-height: 1.35;
+}
+
+/* ---------- Pre-Footer Consultation Banner ---------- */
+.ctaWrap {
+  padding-block: 8px clamp(26px, 3.5vw, 38px);
+}
+
+.ctaCard {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 180px 1fr 1px auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  padding: 22px clamp(22px, 3.2vw, 38px) 22px 0;
+  background: linear-gradient(120deg, #0d3a22 0%, #14492b 55%, #0c331d 100%);
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.ctaLeft {
+  position: relative;
+  align-self: stretch;
+  min-height: 82px;
+}
+
+.ctaLeaf {
+  position: absolute;
+  left: -14px;
+  bottom: -18px;
+  width: 210px;
+  color: #5ca24d;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.ctaCopy {
+  position: relative;
+  z-index: 1;
+}
+
+.ctaTitle {
+  font-size: clamp(24px, 2.6vw, 32px);
+  color: #fff;
+}
+
+.ctaText {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 480px;
+}
+
+.ctaDivider {
+  width: 1px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ctaBtn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 24px;
+  background: #f8f5ec;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--c-forest);
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s var(--ease);
+}
+
+.ctaBtn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* ---------- Detail Modal ---------- */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 30, 18, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.modalCard {
+  position: relative;
+  z-index: 1;
+  width: min(600px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modalClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 0;
+  border-radius: 50%;
+  color: var(--c-forest);
+  box-shadow: var(--shadow-sm);
+}
+
+.modalMedia {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--c-cream-card);
+}
+
+.modalMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modalBody {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.modalHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modalBadge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #efece1;
+  color: var(--c-forest);
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  font-size: clamp(22px, 2.4vw, 28px);
+  color: var(--c-forest);
+}
+
+.modalApproach {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--c-ink);
+}
+
+.modalSubhead {
+  margin-top: 18px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-slate);
+}
+
+.symptomList {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.symptomList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--c-ink);
+}
+
+.symptomList svg {
+  color: var(--c-green);
+  flex-shrink: 0;
+}
+
+.modalFoot {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trustBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .trustItem {
+    justify-content: flex-start;
+  }
+  .trustItem:nth-child(3) {
+    border-left: 0;
+  }
+  .ctaCard {
+    grid-template-columns: 1fr auto;
+    padding: 24px;
+  }
+  .ctaLeft,
+  .ctaDivider {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .trustBar {
+    grid-template-columns: 1fr;
+  }
+  .trustItem + .trustItem {
+    border-left: 0;
+    border-top: 1px solid var(--c-border);
+    padding-top: 14px;
+  }
+  .ctaCard {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ctaBtn {
+    width: 100%;
+    white-space: normal;
+  }
+  .modalOverlay {
+    padding: 12px;
+  }
+  .heroScrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 46, 26, 0.9) 0%,
+      rgba(15, 61, 36, 0.84) 70%,
+      rgba(15, 61, 36, 0.72) 100%
+    );
+  }
+}
