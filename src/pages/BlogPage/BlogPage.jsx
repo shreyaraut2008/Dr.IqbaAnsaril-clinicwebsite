@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import Icon from '../../components/Icon/Icon.jsx';
 import { BlogGridSkeleton } from '../../components/Skeleton/Skeleton.jsx';
 import { BLOG_CATEGORIES, BLOG_POSTS } from '../../data/blogPosts.js';
@@ -29,8 +30,13 @@ function LeafBranch({ className }) {
 export default function BlogPage({ onNavigate, onBook }) {
   const [activeCategory, setActiveCategory] = useState('All Posts');
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
+  const searchInputRef = useRef(null);
+  const filtersRef = useRef(null);
+  const gliderRef = useRef(null);
+  const pillRefs = useRef({});
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -52,6 +58,43 @@ export default function BlogPage({ onNavigate, onBook }) {
   useEffect(() => {
     setCurrentPage(1);
   }, [activeCategory, searchQuery]);
+
+  // Auto-focus when expanding search
+  useEffect(() => {
+    if (searchOpen) {
+      const t = setTimeout(() => searchInputRef.current?.focus(), 180);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [searchOpen]);
+
+  // Smooth GSAP tab pill glide
+  useEffect(() => {
+    const moveGlider = () => {
+      const activeEl = pillRefs.current[activeCategory];
+      const glider = gliderRef.current;
+      const container = filtersRef.current;
+      if (!activeEl || !glider || !container) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const props = {
+        x: activeEl.offsetLeft,
+        y: activeEl.offsetTop,
+        width: activeEl.offsetWidth,
+        height: activeEl.offsetHeight,
+      };
+      if (reduced) {
+        gsap.set(glider, props);
+      } else {
+        gsap.to(glider, { ...props, duration: 0.3, ease: 'power3.out' });
+      }
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    };
+
+    moveGlider();
+    window.addEventListener('resize', moveGlider);
+    return () => window.removeEventListener('resize', moveGlider);
+  }, [activeCategory]);
 
   // Brief skeleton shimmer when entering blog or switching category/page
   useEffect(() => {
@@ -111,21 +154,46 @@ export default function BlogPage({ onNavigate, onBook }) {
       <section id="blog-grid-top" className={styles.contentSection} aria-label="Blog articles">
         <div className="container">
           <div className={styles.toolbar}>
-            <div className={styles.searchWrap}>
+            <div className={`${styles.searchExpand} ${searchOpen ? styles.searchExpanded : ''}`}>
+              <button
+                type="button"
+                className={styles.searchToggle}
+                aria-label={searchOpen ? 'Search articles' : 'Open search'}
+                aria-expanded={searchOpen}
+                onClick={() => {
+                  if (!searchOpen) setSearchOpen(true);
+                  else searchInputRef.current?.focus();
+                }}
+              >
+                <Icon name="search" size={18} strokeWidth={2} />
+              </button>
+
               <input
+                ref={searchInputRef}
                 type="search"
                 className={styles.searchInput}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setSearchQuery('');
+                    setSearchOpen(false);
+                  }
+                }}
                 placeholder="Search articles by title…"
                 aria-label="Search articles by title"
+                tabIndex={searchOpen ? 0 : -1}
               />
-              {searchQuery && (
+
+              {searchOpen && (
                 <button
                   type="button"
                   className={styles.clearBtn}
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSearchOpen(false);
+                  }}
+                  aria-label="Close and clear search"
                 >
                   <Icon name="close" size={16} strokeWidth={2} />
                 </button>
@@ -138,12 +206,16 @@ export default function BlogPage({ onNavigate, onBook }) {
             </p>
           </div>
 
-          <div className={styles.filters} role="tablist" aria-label="Filter blog posts by category">
+          <div className={styles.filters} ref={filtersRef} role="tablist" aria-label="Filter blog posts by category">
+            <span ref={gliderRef} className={styles.pillGlider} aria-hidden="true" />
             {BLOG_CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button
                   key={cat}
+                  ref={(el) => {
+                    pillRefs.current[cat] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}

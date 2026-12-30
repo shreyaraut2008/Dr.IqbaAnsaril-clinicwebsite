@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon, { LeafEmblem } from '../Icon/Icon.jsx';
+import ProgressButton from '../ProgressButton/ProgressButton.jsx';
 import { CLINIC, CONDITIONS } from '../../data/content.js';
 import styles from './ConsultationModal.module.css';
 
@@ -182,10 +183,15 @@ export default function ConsultationModal({ isOpen, onClose, presetConcern = '' 
               <textarea rows={3} value={form.message} onChange={update('message')} placeholder="Briefly describe your symptoms" />
             </label>
 
-            <button type="submit" className={`btn btn-primary ${styles.submit}`} disabled={status === 'submitting'}>
-              <Icon name="calendar" />
-              {status === 'submitting' ? 'Sending…' : 'Request Appointment'}
-            </button>
+            <ProgressButton
+              status={status === 'submitting' ? 'loading' : status === 'error' ? 'error' : 'idle'}
+              idleLabel="Request Appointment"
+              loadingLabel="Booking…"
+              successLabel="Booked"
+              errorLabel="Retry"
+              icon="calendar"
+              className={styles.submit}
+            />
             <p className={styles.note}>
               Prefer to talk? Call <a href={CLINIC.phoneHref}>{CLINIC.phoneDisplay}</a>
             </p>

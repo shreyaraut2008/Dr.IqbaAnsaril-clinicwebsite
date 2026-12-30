@@ -1,4 +1,5 @@
 import Icon from '../Icon/Icon.jsx';
+import MagneticButton from '../MagneticButton/MagneticButton.jsx';
 import { CLINIC } from '../../data/content.js';
 import styles from './CtaBanner.module.css';
 
@@ -13,11 +14,11 @@ export default function CtaBanner({ onBook, variant = 'default' }) {
           <p className={styles.text}>Experience safe, natural and permanent healing with German Homeopathy.</p>
         </div>
         <div className={styles.actions}>
-          <button type="button" className="btn btn-light" onClick={() => onBook()}>
+          <MagneticButton type="button" className="btn btn-light" onClick={() => onBook()}>
             <Icon name="calendar" />
             Book a Consultation
             {variant === 'single' && <Icon name="arrowRight" size={16} />}
-          </button>
+          </MagneticButton>
           {variant !== 'single' && (
             <a href={CLINIC.phoneHref} className="btn btn-ghost-light">
               <Icon name="phone" />

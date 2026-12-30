@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon, { LeafEmblem } from '../Icon/Icon.jsx';
+import MagneticButton from '../MagneticButton/MagneticButton.jsx';
 import { CLINIC, NAV_LINKS, TREATMENTS } from '../../data/content.js';
 import styles from './Header.module.css';
 
@@ -157,10 +158,10 @@ export default function Header({ currentPage = 'home', onNavigate, onBook }) {
           </ul>
         </nav>
 
-        <button type="button" className={`btn btn-primary ${styles.cta}`} onClick={handleBook}>
+        <MagneticButton type="button" className={`btn btn-primary ${styles.cta}`} onClick={handleBook}>
           <Icon name="calendar" />
           Book a Consultation
-        </button>
+        </MagneticButton>
 
         <button
           type="button"

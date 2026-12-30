@@ -129,6 +129,18 @@ const PATHS = {
     <path d="M12 3a3.5 3.5 0 0 0-3.5 3.5c0 2.2 1.6 4.5 3.5 7 1.9-2.5 3.5-4.8 3.5-7A3.5 3.5 0 0 0 12 3ZM10 11.5 5.5 21l3-1 1.5 2.5L14 13.5m0-2L18.5 21l-3-1-1.5 2.5" />
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  alertCircle: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4M12 16h.01" />
+    </>
+  ),
   send: (
     <>
       <path d="m22 2-7 20-4-9-9-4 20-7Z" />
@@ -249,8 +261,6 @@ export function LeafEmblem({ size = 52, className }) {
       height={size}
       className={className}
       style={{
-        width: size,
-        height: size,
         objectFit: 'contain',
         flexShrink: 0,
         mixBlendMode: 'multiply',

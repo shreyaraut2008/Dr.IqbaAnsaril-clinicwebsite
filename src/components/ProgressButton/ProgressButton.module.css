@@ -1,0 +1,90 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  min-width: 196px;
+  padding: 0 24px;
+  background: var(--c-forest);
+  border: 0;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(15, 61, 36, 0.55);
+  overflow: hidden;
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    min-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--c-green);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  cursor: progress;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  animation: fadeSwap 0.24s ease both;
+}
+
+.loading {
+  background: var(--c-green);
+}
+
+.success {
+  background: #1b5e34;
+}
+
+.error {
+  background: #9f3527;
+}
+
+.error:hover:not(:disabled) {
+  background: #842b1f;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeSwap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+  .inner {
+    animation: none;
+  }
+}

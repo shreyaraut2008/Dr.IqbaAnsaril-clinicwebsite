@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Icon from '../../components/Icon/Icon.jsx';
+import ProgressButton from '../../components/ProgressButton/ProgressButton.jsx';
 import { CLINIC } from '../../data/content.js';
 import styles from './ContactPage.module.css';
 
@@ -29,14 +30,16 @@ function CornerLeaves({ className }) {
 export default function ContactPage({ onNavigate }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('idle'); // idle | loading | success | error
 
   const handleChange = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
-    if (submitted) setSubmitted(false);
+    if (submitStatus === 'success' || submitStatus === 'error') {
+      setSubmitStatus('idle');
+    }
   };
 
   const validate = () => {
@@ -56,12 +59,16 @@ export default function ContactPage({ onNavigate }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (submitStatus === 'loading') return;
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setSubmitted(true);
-    setForm(INITIAL_FORM);
+    setSubmitStatus('loading');
+    setTimeout(() => {
+      setSubmitStatus('success');
+      setForm(INITIAL_FORM);
+    }, 650);
   };
 
   return (
@@ -171,7 +178,7 @@ export default function ContactPage({ onNavigate }) {
             <h2 className={styles.formTitle}>Send Us a Message</h2>
             <p className={styles.formSub}>Fill in your details and we will get back to you soon.</p>
 
-            {submitted && (
+            {submitStatus === 'success' && (
               <div className={styles.successBanner} role="status">
                 <Icon name="check" size={18} strokeWidth={2.2} />
                 <span>
@@ -257,10 +264,15 @@ export default function ContactPage({ onNavigate }) {
                 )}
               </label>
 
-              <button type="submit" className={styles.submitBtn}>
-                <Icon name="send" size={16} strokeWidth={2} />
-                <span>Send Message</span>
-              </button>
+              <ProgressButton
+                status={submitStatus}
+                idleLabel="Send Message"
+                loadingLabel="Sending…"
+                successLabel="Message Sent"
+                errorLabel="Try Again"
+                icon="send"
+                className={styles.submitBtn}
+              />
             </form>
           </div>
         </div>

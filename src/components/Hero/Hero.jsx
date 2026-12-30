@@ -1,4 +1,5 @@
 import Icon from '../Icon/Icon.jsx';
+import MagneticButton from '../MagneticButton/MagneticButton.jsx';
 import styles from './Hero.module.css';
 
 const HIGHLIGHTS = [
@@ -34,10 +35,10 @@ export default function Hero({ onBook }) {
           </p>
 
           <div className={styles.actions}>
-            <button type="button" className="btn btn-primary" onClick={() => onBook()}>
+            <MagneticButton type="button" className="btn btn-primary" onClick={() => onBook()}>
               <Icon name="calendar" />
               Book a Consultation
-            </button>
+            </MagneticButton>
             <a href="#treatments" className="btn btn-outline">
               Our Treatments
               <Icon name="arrowRight" />
