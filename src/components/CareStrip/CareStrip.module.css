@@ -1,6 +1,7 @@
 .strip {
-  background: var(--c-bg);
-  border-bottom: 1px solid var(--c-border);
+  background: var(--color-surface-soft);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .inner {
@@ -13,9 +14,10 @@
 .label {
   flex-shrink: 0;
   padding-right: 24px;
-  border-right: 1px solid #c9d2c3;
+  border-right: 1px solid var(--color-light);
   font-size: 19px;
   line-height: 1.2;
+  color: var(--color-dark);
 }
 
 .list {

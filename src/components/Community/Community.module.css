@@ -9,7 +9,7 @@
   grid-template-columns: minmax(220px, 30%) 1fr;
   align-items: center;
   min-height: 132px;
-  background: linear-gradient(90deg, #f6f6ef 0%, #f1f4ec 55%, #e6eee0 100%);
+  background: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);

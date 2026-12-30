@@ -34,11 +34,11 @@
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    var(--c-bg) 0%,
-    rgba(250, 249, 244, 0.96) 14%,
-    rgba(250, 249, 244, 0.72) 26%,
-    rgba(250, 249, 244, 0.25) 38%,
-    rgba(250, 249, 244, 0) 50%
+    var(--color-background) 0%,
+    rgba(255, 255, 255, 0.96) 14%,
+    rgba(255, 255, 255, 0.72) 26%,
+    rgba(255, 255, 255, 0.25) 38%,
+    rgba(255, 255, 255, 0) 50%
   );
 }
 
@@ -104,7 +104,7 @@
 }
 
 .highlight + .highlight {
-  border-left: 1px solid #c9d2c3;
+  border-left: 1px solid var(--color-border);
 }
 
 .hlIcon {
@@ -120,11 +120,11 @@
   .scrim {
     background: linear-gradient(
       90deg,
-      var(--c-bg) 0%,
-      rgba(250, 249, 244, 0.96) 24%,
-      rgba(250, 249, 244, 0.78) 40%,
-      rgba(250, 249, 244, 0.25) 56%,
-      rgba(250, 249, 244, 0) 68%
+      var(--color-background) 0%,
+      rgba(255, 255, 255, 0.96) 24%,
+      rgba(255, 255, 255, 0.78) 40%,
+      rgba(255, 255, 255, 0.25) 56%,
+      rgba(255, 255, 255, 0) 68%
     );
   }
   .content {

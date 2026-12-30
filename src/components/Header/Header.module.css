@@ -2,10 +2,10 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 249, 244, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: saturate(1.2) blur(8px);
   -webkit-backdrop-filter: saturate(1.2) blur(8px);
-  border-bottom: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--color-border);
   transition: box-shadow 0.25s var(--ease);
 }
 
@@ -98,14 +98,14 @@
   bottom: 2px;
   height: 2px;
   border-radius: 2px;
-  background: var(--c-forest);
+  background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.25s var(--ease);
 }
 
 .navLink:hover {
-  color: var(--c-green);
+  color: var(--color-primary);
 }
 
 .navLink:hover::after,
@@ -114,12 +114,16 @@
 }
 
 .active {
-  color: var(--c-forest);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
+.active::after {
+  background: var(--color-primary);
+}
+
 .activeAbout::after {
-  background: var(--c-gold-accent);
+  background: var(--color-accent);
 }
 
 .chevron {

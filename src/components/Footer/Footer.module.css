@@ -1,13 +1,13 @@
 .footer {
-  background: var(--c-bg);
-  color: var(--c-ink);
+  background: var(--color-dark);
+  color: #ffffff;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1.5fr 0.8fr 1.3fr 0.9fr;
   gap: 0;
-  padding-block: 28px 30px;
+  padding-block: 32px 34px;
 }
 
 .grid > * {
@@ -15,7 +15,7 @@
 }
 
 .grid > * + * {
-  border-left: 1px solid var(--c-border);
+  border-left: 1px solid rgba(147, 207, 182, 0.22);
 }
 
 .grid > :first-child {
@@ -28,6 +28,13 @@
   gap: 12px;
 }
 
+.brand img {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 4px;
+  mix-blend-mode: normal !important;
+}
+
 .brandText {
   display: flex;
   flex-direction: column;
@@ -38,6 +45,7 @@
   font-family: var(--font-serif);
   font-size: 14px;
   font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .brandTitle {
@@ -45,13 +53,13 @@
   font-size: 18px;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--c-forest);
+  color: var(--color-light);
 }
 
 .brandTag {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--c-slate);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .heading {
@@ -59,24 +67,24 @@
   font-family: var(--font-serif);
   font-size: 15px;
   font-weight: 600;
-  color: var(--c-ink);
+  color: var(--color-light);
 }
 
 .links {
   display: grid;
-  gap: 3px;
+  gap: 5px;
   font-size: 13px;
 }
 
 .links a,
 .contact a {
-  color: var(--c-ink);
+  color: rgba(255, 255, 255, 0.88);
   transition: color 0.2s;
 }
 
 .links a:hover,
 .contact a:hover {
-  color: var(--c-green);
+  color: var(--color-accent);
 }
 
 .contact {
@@ -97,7 +105,7 @@
 .contact svg {
   margin-top: 2px;
   flex-shrink: 0;
-  color: var(--c-forest);
+  color: var(--color-light);
 }
 
 .timings {
@@ -107,13 +115,14 @@
 
 .clock {
   flex-shrink: 0;
-  color: var(--c-forest);
+  color: var(--color-light);
 }
 
 .timings dl {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .timings dt {
@@ -129,18 +138,20 @@
 }
 
 .bottom {
-  background: #e6ebdf;
+  background: #072116;
+  border-top: 1px solid rgba(147, 207, 182, 0.16);
   font-size: 12px;
-  color: var(--c-ink);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .bottomDark {
-  background: var(--c-forest);
+  background: #072116;
   color: rgba(255, 255, 255, 0.92);
 }
 
-.bottomDark .legal a:hover {
-  color: var(--c-gold-text);
+.bottomDark .legal a:hover,
+.legal a:hover {
+  color: var(--color-accent);
 }
 
 .bottomInner {
@@ -169,14 +180,9 @@
 .tpBadge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: transparent;
-}
-
-.bottomDark .tpBadge {
-  background: #ffffff;
   padding: 3px 8px;
+  border-radius: 5px;
+  background: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
@@ -185,11 +191,6 @@
   height: 22px;
   width: auto;
   object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.bottomDark .tpLogo {
-  mix-blend-mode: normal;
 }
 
 .legal {

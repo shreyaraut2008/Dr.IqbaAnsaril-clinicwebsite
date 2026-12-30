@@ -1,25 +1,40 @@
 :root {
-  /* Surfaces */
-  --c-bg: #faf9f4;
+  /* Approved 4-colour brand palette */
+  --color-primary: #208058;
+  --color-accent: #f2732d;
+  --color-light: #93cfb6;
+  --color-dark: #0c3121;
+
+  --color-background: #ffffff;
+  --color-surface: #f6faf7;
+  --color-surface-soft: #eaf5ef;
+
+  --color-text: #17251e;
+  --color-text-muted: #64746a;
+
+  --color-border: #d8e7dd;
+
+  /* Mapped legacy tokens so all modules inherit the centralized palette */
+  --c-bg: var(--color-background);
   --c-card: #ffffff;
-  --c-cream-card: #f5f2e9;
-  --c-chip: #edf1e8;
-  --c-border: #e3e7de;
-  --c-sand: #d1c7b2;
-  --c-sage-tint: #eef2ea;
+  --c-cream-card: var(--color-surface);
+  --c-chip: var(--color-surface-soft);
+  --c-border: var(--color-border);
+  --c-sand: #c3d9cb;
+  --c-sage-tint: var(--color-surface-soft);
 
   /* Brand */
-  --c-forest: #0f3d24;
-  --c-forest-deep: #0a2e1a;
-  --c-green: #1f6b3b;
-  --c-sage: #6e8f6e;
-  --c-gold: #f2b21b;
-  --c-gold-text: #e2c57e;
-  --c-gold-accent: #b89852;
+  --c-forest: var(--color-dark);
+  --c-forest-deep: #072116;
+  --c-green: var(--color-primary);
+  --c-sage: var(--color-light);
+  --c-gold: var(--color-accent);
+  --c-gold-text: var(--color-light);
+  --c-gold-accent: var(--color-accent);
 
   /* Text */
-  --c-ink: #161c18;
-  --c-slate: #4e5b52;
+  --c-ink: var(--color-text);
+  --c-slate: var(--color-text-muted);
 
   /* Type */
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -186,33 +201,46 @@ ol {
 }
 
 .btn-primary {
-  background: var(--c-forest);
+  background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 6px 16px -8px rgba(15, 61, 36, 0.6);
+  box-shadow: 0 6px 16px -8px rgba(32, 128, 88, 0.55);
 }
 
 .btn-primary:hover {
-  background: var(--c-green);
+  background: #196947;
+}
+
+.btn-primary:active {
+  background: var(--color-dark);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--c-forest);
-  border-color: var(--c-forest);
+  color: var(--color-dark);
+  border-color: var(--color-primary);
 }
 
 .btn-outline:hover {
-  background: var(--c-forest);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-outline svg {
+  color: var(--color-accent);
+  transition: color 0.2s var(--ease);
+}
+
+.btn-outline:hover svg {
   color: #fff;
 }
 
 .btn-light {
   background: #fff;
-  color: var(--c-forest);
+  color: var(--color-dark);
 }
 
 .btn-light:hover {
-  background: var(--c-sage-tint);
+  background: var(--color-surface-soft);
 }
 
 .btn-ghost-light {
@@ -245,7 +273,7 @@ ol {
 
 .link-arrow:hover {
   gap: 12px;
-  color: var(--c-green);
+  color: var(--color-accent);
 }
 
 /* Section header row */
@@ -277,8 +305,9 @@ ol {
 .eyebrow::after {
   content: '';
   width: 40px;
-  height: 1px;
-  background: var(--c-sage);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
 }
 
 @media (max-width: 480px) {

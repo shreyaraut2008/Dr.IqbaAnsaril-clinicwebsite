@@ -359,8 +359,7 @@
 }
 
 .cardLink:hover .readMore {
-  color: var(--c-green);
-  gap: 7px;
+  color: var(--color-accent);
 }
 
 /* Empty state */
@@ -446,7 +445,7 @@
   align-items: center;
   gap: clamp(18px, 3vw, 32px);
   padding: 20px clamp(20px, 3vw, 36px) 20px 0;
-  background: linear-gradient(120deg, #0d3a22 0%, #14492b 55%, #0c331d 100%);
+  background: linear-gradient(120deg, var(--color-dark) 0%, #144d35 60%, var(--color-dark) 100%);
   border-radius: 14px;
   color: #fff;
   box-shadow: var(--shadow);
@@ -500,7 +499,7 @@
   gap: 10px;
   min-height: 46px;
   padding: 0 22px;
-  background: #f8f5ec;
+  background: var(--color-surface);
   border: 0;
   border-radius: 8px;
   font-size: 14.5px;
